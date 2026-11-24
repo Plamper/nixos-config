@@ -12,6 +12,8 @@
     inputs.chaotic.nixosModules.nyx-overlay
     inputs.chaotic.nixosModules.nyx-registry
 
+    outputs.nixosModules.piavpn
+
     ./home-manager.nix
     ./nix.nix
     ./pipewire.nix
@@ -52,6 +54,26 @@
     config = {
       # Disable if you don't want unfree packages
       allowUnfree = true;
+    };
+  };
+
+  services.piavpn.enable = true;
+
+  # # Logitech Side buttons over bluetooth
+  services.evremap = {
+    enable = true;
+    settings = {
+      device_name = "Logitech Signature M650";
+      remap = [
+        {
+          input = [ "BTN_BACK" ];
+          output = [ "BTN_SIDE" ];
+        }
+        {
+          input = [ "BTN_FORWARD" ];
+          output = [ "BTN_EXTRA" ];
+        }
+      ];
     };
   };
 
