@@ -13,10 +13,6 @@
   programs.firefox = {
     enable = true;
     configPath = "${config.xdg.configHome}/mozilla/firefox";
-    nativeMessagingHosts = with pkgs; [
-      zotero
-      # bitwarden-desktop
-    ];
   };
 
   # home.nix
@@ -28,9 +24,5 @@
 
   programs.zen-browser = {
     enable = true;
-    nativeMessagingHosts = with pkgs; [
-      zotero
-      # bitwarden-desktop
-    ];
   };
 }

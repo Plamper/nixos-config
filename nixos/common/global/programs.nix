@@ -38,7 +38,6 @@
     ffmpeg-full
     handbrake
     mkvtoolnix
-    subtitleedit
     crosspipe
     jellyfin-media-player
     mediainfo
