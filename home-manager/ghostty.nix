@@ -12,6 +12,7 @@
       gtk-titlebar = true;
       window-decoration = "client";
       quit-after-last-window-closed = false;
+      background-opacity = 0.8;
     };
   };
   # home.file.".config/ghostty/custom.css".text =

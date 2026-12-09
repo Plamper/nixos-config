@@ -30,6 +30,7 @@
     ./browsers.nix
     # ./mangohud.nix
     ./ghostty.nix
+    ./gtk.nix
   ];
 
   nixpkgs = {
@@ -87,7 +88,7 @@
   # Code editor Section
   programs.vscode = {
     enable = true;
-    package = pkgs.unstable.vscode-fhs;
+    package = pkgs.unstable.vscode;
   };
 
   programs.obs-studio = {
