@@ -1,7 +1,15 @@
 { config, pkgs, ... }:
 {
   config = {
-    virtualisation.libvirtd.enable = true;
+    virtualisation.libvirtd = {
+      enable = true;
+      qemu = {
+        package = pkgs.qemu_kvm;
+        swtpm.enable = true;
+        vhostUserPackages = [ pkgs.virtiofsd ];
+      };
+    };
+    virtualisation.spiceUSBRedirection.enable = true;
     programs.virt-manager.enable = true;
     users.users."felix".extraGroups = [ "libvirtd" ];
 

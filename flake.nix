@@ -31,6 +31,11 @@
         home-manager.follows = "home-manager";
       };
     };
+
+    i915-sriov = {
+      url = "github:strongtz/i915-sriov-dkms/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

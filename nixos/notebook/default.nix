@@ -29,8 +29,9 @@
     ../common/optional/secureboot.nix
     #../common/optional/waydroid.nix
     ../common/optional/printing.nix
-    # ../common/optional/virt-manager.nix
+    ../common/optional/virt-manager.nix
     ../common/optional/intel-graphics.nix
+    ../common/optional/intel-sriov.nix
     # ../common/optional/matlab.nix
     ../common/optional/gnome.nix
     # ../common/optional/kde.nix
@@ -64,6 +65,7 @@
 
   hardware.cpu.intel.npu.enable = true;
 
+
   hardware.cpu.intel.updateMicrocode = true;
   # XE Driver
   # boot.kernelParams = [ "i915.force_probe=!7d55" "xe.force_probe=7d55" ];
@@ -71,7 +73,7 @@
   # TODO: Set your hostname
   networking.hostName = "notebook";
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
   #boot.plymouth.enable = true;
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
