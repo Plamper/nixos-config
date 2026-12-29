@@ -1,12 +1,6 @@
 { pkgs, ... }:
 {
 
-  nixpkgs.config.permittedInsecurePackages = [
-    # zotero 10.0.4
-    "firefox-esr-140-bin-unwrapped-140.17.0esr"
-    "firefox-esr-140-bin-140.17.0esr"
-  ];
-
   environment.systemPackages = with pkgs; [
     unstable.discord
     pika-backup
@@ -71,7 +65,6 @@
     typstyle
 
     adwaita-icon-theme # some apps look buggy without it
-    unstable.zotero
 
     just
     cachix

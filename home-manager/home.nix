@@ -72,14 +72,14 @@
 
   xdg.userDirs.enable = true;
   xdg.userDirs.setSessionVariables = true;
-  
+
   # Environment
   home.sessionVariables = {
     # QT_STYLE_OVERRIDE = "adwaita-dark";
     # QT_WAYLAND_DECORATION = "adwaita";
     NIXOS_OZONE_WL = "1";
     BROWSER = "firefox";
-    SSH_AUTH_SOCK= "/home/felix/.bitwarden-ssh-agent.sock";
+    SSH_AUTH_SOCK = "/home/felix/.bitwarden-ssh-agent.sock";
     # Vscode
     # GTK_USE_PORTAL = "1";
     #TERMINAL = "blackbox";
@@ -105,8 +105,18 @@
 
   # Enable home-manager and git
   programs.home-manager.enable = true;
-  programs.git.enable = true;
-  programs.git.signing.format = "ssh";
+  programs.git = {
+    enable = true;
+    settings.user = {
+      mail = "felix@plamper.org";
+      name = "Felix Plamper";
+    };
+    signing = {
+      format = "ssh";
+      key = "~/.ssh/id_ed25519.pub"; # Path to your SSH public key
+      signByDefault = true;
+    };
+  };
 
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";
